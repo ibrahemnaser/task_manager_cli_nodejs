@@ -17,8 +17,28 @@ class CommandHandler {
     }
   }
 
-  update() {
-    console.log("Update a task");
+  update(args) {
+    if (args.length < 2) {
+      console.log(`❌ Usage: tsk-cli update <id> <description>`);
+      return;
+    }
+
+    const id = parseInt(args[0]);
+    // validate id
+    if (isNaN(id)) {
+      console.log(constants.MESSAGES.INVALID_ID);
+      return;
+    }
+
+    const newDescription = args.slice(1).join(" ");
+    const result = taskService.updateTaskDescription(id, newDescription);
+
+    if (result.success) {
+      console.log(result.message);
+      console.log(formatters.formatTask(result.task));
+    } else {
+      console.log(result.message);
+    }
   }
 
   deleteTask() {

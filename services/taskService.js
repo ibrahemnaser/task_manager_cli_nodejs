@@ -26,7 +26,22 @@ class TaskService {
     return this.saveToFile(newTask, constants.MESSAGES.TASK_ADDED);
   }
 
-  // update status
+  updateTaskDescription(id, newDescription) {
+    // Check if task exists
+    const task = this.tasks.find((t) => t.id === id);
+    if (!task) {
+      return { success: false, message: `${constants.MESSAGES.TASK_NOT_FOUND} ${id}` };
+    }
+
+    if (!newDescription || newDescription.trim() === "") {
+      return { success: false, message: constants.MESSAGES.DESCRIPTION_REQUIRED };
+    }
+
+    task.updateDescripiton(newDescription);
+    return this.saveToFile(task, constants.MESSAGES.TASK_UPDATED);
+  }
+
+  // mark status
   markTask(id, status) {
     // Check if task exists
     const task = this.tasks.find((t) => t.id === id);
