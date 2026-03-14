@@ -18,6 +18,17 @@ export default class Task {
     return task;
   }
 
+  // Static method to format Task into JSON data
+  static toJSON(task) {
+    return {
+      id: task.id,
+      description: task.description,
+      status: task.status,
+      createdAt: task.createdAt,
+      updatedAt: task.updatedAt,
+    };
+  }
+
   updateDescripiton(description) {
     this.description = description;
     this.updatedAt = new Date().toISOString();
