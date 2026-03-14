@@ -19,7 +19,7 @@ class CommandHandler {
 
   update(args) {
     if (args.length < 2) {
-      console.log(`❌ Usage: tsk-cli update <id> <description>`);
+      console.log("❌ Usage: tsk-cli update <id> <description>");
       return;
     }
 
@@ -41,8 +41,20 @@ class CommandHandler {
     }
   }
 
-  deleteTask() {
-    console.log("Delete a task");
+  deleteTask(args) {
+    if (args.length < 1) {
+      console.log("❌ Usage: tsk-cli delete <id>");
+      return;
+    }
+
+    const id = parseInt(args[0]);
+    if (isNaN(id)) {
+      console.log(constants.MESSAGES.INVALID_ID);
+      return;
+    }
+
+    const result = taskService.deleteTask(id);
+    console.log(result.message);
   }
 
   markInProgress(args) {
@@ -54,7 +66,7 @@ class CommandHandler {
   }
 
   mark(args, status) {
-    if (args.length === 0) {
+    if (args.length < 1) {
       console.log(`❌ Usage: tsk-cli mark-${status} <id>`);
       return;
     }

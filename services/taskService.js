@@ -26,6 +26,7 @@ class TaskService {
     return this.saveToFile(newTask, constants.MESSAGES.TASK_ADDED);
   }
 
+  // update description
   updateTaskDescription(id, newDescription) {
     // Check if task exists
     const task = this.tasks.find((t) => t.id === id);
@@ -65,9 +66,30 @@ class TaskService {
     return filteredTasks;
   }
 
+  // delete
+  deleteTask(id) {
+    const initialLength = this.tasks.length;
+
+    // Filter out the task to delete
+    this.tasks = this.tasks.filter((t) => t.id !== id);
+
+    if (this.tasks.length === initialLength) {
+      return { success: false, message: `${constants.MESSAGES.TASK_NOT_FOUND} ${id}` };
+    }
+
+    // Save to file
+    return this.saveToFile(null, constants.MESSAGES.TASK_DELETED);
+  }
+
   // helper
   saveToFile(task, message) {
     if (fileManager.saveTasks(this.tasks)) {
+      if (!task) {
+        return {
+          success: true,
+          message: message,
+        };
+      }
       return {
         success: true,
         message: message,
