@@ -23,15 +23,19 @@ class TaskService {
     this.tasks.push(newTask);
 
     // Save to file
-    if (fileManager.saveTasks(this.tasks)) {
-      return {
-        success: true,
-        message: constants.MESSAGES.TASK_ADDED,
-        task: newTask,
-      };
-    } else {
-      return { success: false, message: "Failed to save task" };
+    return this.saveToFile(newTask, constants.MESSAGES.TASK_ADDED);
+  }
+
+  // update status
+  markTask(id, status) {
+    // Check if task exists
+    const task = this.tasks.find((t) => t.id === id);
+    if (!task) {
+      return { success: false, message: `${constants.MESSAGES.TASK_NOT_FOUND} ${id}` };
     }
+
+    task.updateStatus(status);
+    return this.saveToFile(task, constants.MESSAGES.TASK_UPDATED);
   }
 
   // List tasks with optional filter
@@ -44,6 +48,19 @@ class TaskService {
     }
 
     return filteredTasks;
+  }
+
+  // helper
+  saveToFile(task, message) {
+    if (fileManager.saveTasks(this.tasks)) {
+      return {
+        success: true,
+        message: message,
+        task: task,
+      };
+    } else {
+      return { success: false, message: "Failed to save task" };
+    }
   }
 }
 

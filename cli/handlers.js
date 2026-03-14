@@ -25,12 +25,35 @@ class CommandHandler {
     console.log("Delete a task");
   }
 
-  markInProgress() {
-    console.log("Mark a task as in progress");
+  markInProgress(args) {
+    this.mark(args, constants.TASK_STATUS.IN_PROGRESS);
   }
 
-  markDone() {
-    console.log("Mark a task as DONE");
+  markDone(args) {
+    this.mark(args, constants.TASK_STATUS.DONE);
+  }
+
+  mark(args, status) {
+    if (args.length === 0) {
+      console.log(`❌ Usage: tsk-cli mark-${status} <id>`);
+      return;
+    }
+
+    const id = parseInt(args[0]);
+    // validate id
+    if (isNaN(id)) {
+      console.log(constants.MESSAGES.INVALID_ID);
+      return;
+    }
+
+    const result = taskService.markTask(id, status);
+
+    if (result.success) {
+      console.log(result.message);
+      console.log(formatters.formatTask(result.task));
+    } else {
+      console.log(result.message);
+    }
   }
 
   // Handle list commands
@@ -62,7 +85,7 @@ class CommandHandler {
   tsk-cli add <description>           Add a new task
   tsk-cli update <id> <description>   Update task description
   tsk-cli delete <id>                 Delete a task
-  tsk-cli mark-inprogress <id>        Mark task as in-progress
+  tsk-cli mark-in-progress <id>        Mark task as in-progress
   tsk-cli mark-done <id>              Mark task as done
   tsk-cli list                        List all tasks
   tsk-cli list todo                   List todo tasks
