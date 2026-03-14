@@ -1,5 +1,6 @@
 import formatters from "../utils/formatters.js";
 import taskService from "../services/taskService.js";
+import constants from "../utils/constants.js";
 
 class CommandHandler {
   // handle add new task
@@ -32,17 +33,26 @@ class CommandHandler {
     console.log("Mark a task as DONE");
   }
 
+  // Handle list commands
   listAll() {
-    console.log("List all tasks");
+    const tasks = taskService.listTasks();
+    console.log("\n📋 All Tasks:");
+    console.log(formatters.formatTaskList(tasks));
   }
   listTodo() {
-    console.log("List tasks with status todo");
+    const tasks = taskService.listTasks(constants.TASK_STATUS.TODO);
+    console.log("\n📝 Todo Tasks:");
+    console.log(formatters.formatTaskList(tasks));
   }
   listInProgress() {
-    console.log("List tasks with status in-progress");
+    const tasks = taskService.listTasks(constants.TASK_STATUS.IN_PROGRESS);
+    console.log("\n🔄 In-Progress Tasks:");
+    console.log(formatters.formatTaskList(tasks));
   }
   listDone() {
-    console.log("List tasks with status done");
+    const tasks = taskService.listTasks(constants.TASK_STATUS.DONE);
+    console.log("\n✅ Completed Tasks:");
+    console.log(formatters.formatTaskList(tasks));
   }
 
   help() {

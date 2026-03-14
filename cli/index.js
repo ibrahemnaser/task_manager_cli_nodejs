@@ -65,7 +65,7 @@ class CLICommandParser {
           commandHandler.listDone();
           break;
         default:
-          console.log(`Unknown list filter: ${filter}`);
+          console.log(`\n❌ Unknown list filter: ${filter}`);
           commandHandler.help();
       }
     }
