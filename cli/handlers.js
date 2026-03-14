@@ -1,6 +1,19 @@
+import formatters from "../utils/formatters.js";
+import taskService from "../services/taskService.js";
+
 class CommandHandler {
-  add() {
-    console.log("Add a new task");
+  // handle add new task
+  add(args) {
+    const description = args.join(" "); // Join all remaining args as description
+
+    const result = taskService.addTask(description);
+
+    if (result.success) {
+      console.log(result.message);
+      console.log(formatters.formatTask(result.task));
+    } else {
+      console.log(result.message);
+    }
   }
 
   update() {
