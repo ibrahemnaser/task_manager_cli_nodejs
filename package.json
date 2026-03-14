@@ -1,0 +1,25 @@
+{
+  "name": "task_manager_cli",
+  "version": "1.0.0",
+  "description": "this project is a practice on fundamentals of nodejs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ibrahemnaser/task_manager_cli_nodejs"
+  },
+  "keywords": [
+    "nodejs",
+    "task manager",
+    "practice",
+    "roadmap"
+  ],
+  "author": "ibrahmenaser",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ibrahemnaser/task_manager_cli_nodejs/issues"
+  },
+  "homepage": "https://github.com/ibrahemnaser/task_manager_cli_nodejs#readme"
+}
