@@ -28,6 +28,20 @@ const constants = {
     TASK_NOT_FOUND: "❌ Task not found with ID:",
     DESCRIPTION_REQUIRED: "❌ Description is required.",
   },
+
+  // Commands
+  COMMANDS: {
+    ADD: "add",
+    UPDATE: "update",
+    DELETE: "delete",
+    MARK_IN_PROGRESS: "mark-in-progress",
+    MARK_DONE: "mark-done",
+    LIST: "list",
+    // Shortcuts
+    HELP: "help",
+    HELP__: "--help",
+    H__: "-h",
+  },
 };
 
 export default constants;
